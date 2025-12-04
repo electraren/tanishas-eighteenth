@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <!-- Load Tailwind CSS via CDN for rapid styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* 1. CUSTOM FONT DEFINITION (using your uploaded file) */
+        @font-face {
+            font-family: 'Hillside Calligraphy';
+            /* !!! IMPORTANT: This path must match the font file you upload to your host !!! */
+            src: url('HillsideCalligraphy_PERSONAL_USE_ONLY.otf') format('opentype'); 
+            font-weight: normal;
+            font-style: normal;
+        }
+        
+        /* Fallback font for body text */
+        #birthday-container {
+            font-family: sans-serif; 
+        }
+
+        /* 2. Global Background Styling */
+        #birthday-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: #0d1117; /* Fallback dark color */
+            /* !!! START: REPLACE WITH YOUR BACKGROUND FILE NAME/URL !!! */
+            background-image: url('birthday_background.jpeg'); 
+            /* !!! END: REPLACE WITH YOUR BACKGROUND FILE NAME/URL !!! */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+            padding: 2rem;
+            overflow-x: hidden;
+        }
+
+        /* 3. Candle Glow and Movement Animation for the PNG */
+        @keyframes glow {
+            0%, 100% { filter: drop-shadow(0 0 8px orange); transform: rotate(0.5deg) scale(1.0); }
+            50% { filter: drop-shadow(0 0 15px yellow) drop-shadow(0 0 5px orange); transform: rotate(-0.5deg) scale(0.98); }
+        }
+        #candle-image-wrapper {
+            animation: glow 1.5s infinite alternate;
+        }
+
+        /* 4. CD Rotation Animation */
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .cd-rotating {
+            animation: rotate 2s linear infinite;
+        }
+        
+        /* Custom cake button styling */
+        .cake-button {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            border-radius: 9999px; /* Fully rounded ends */
+        }
+        .cake-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 10px rgba(0, 0, 0, 0.4);
+        }
+        
+        /* Styling for the new header structure */
+        .header-content {
+             display: flex;
+             align-items: center;
+             justify-content: center;
+             gap: 1rem;
+             flex-wrap: wrap; 
+        }
+        
+        /* 5. Styling for the main heading text, using your custom font */
+        .birthday-heading {
+             font-family: 'Hillside Calligraphy', cursive, sans-serif; 
+             font-size: 2.5rem; 
+             line-height: 1.1;
+             font-weight: normal; 
+             color: #db2777; /* Deep Pink */
+        }
+        
+    </style>
+</head>
+<body>
+
+    <div id="birthday-container">
+
+        <!-- Main Content Area -->
+        <div class="bg-white/80 backdrop-blur-sm p-6 sm:p-10 rounded-xl shadow-2xl max-w-4xl w-full text-center">
+
+            <!-- HEADING AREA: Cake PNG and Happy Birthday Wish -->
+            <div class="header-content mb-8 mt-4">
+                
+                <!-- Cake PNG beside heading -->
+                <!-- !!! START: REPLACE WITH YOUR CAKE FILE NAME/URL !!! -->
+                <img src="my_cake.png" 
+                     onerror="this.src='https://placehold.co/80x80/fcd34d/333?text=CAKE';"
+                     alt="Birthday Cake Icon" 
+                     class="h-20 w-20 object-contain"
+                >
+                <!-- !!! END: REPLACE WITH YOUR CAKE FILE NAME/URL !!! -->
+                
+                <h1 class="birthday-heading text-4xl sm:text-6xl">
+                    Happy Birthday, Tanisha!
+                </h1>
+            </div>
+
+            <!-- INTERACTIVE AREA: Cake Stack & CD Player -->
+            <div class="flex flex-col lg:flex-row items-center justify-around gap-12 p-4">
+
+                <!-- LEFT SIDE: Cake Stack and Candle (Now PNG) -->
+                <div class="flex flex-col items-center">
+                    
+                    <!-- CANDLE PNG: Animated -->
+                    <div id="candle-image-wrapper" class="relative z-20 mb-[-12px]">
+                         <!-- !!! START: REPLACE WITH YOUR CANDLE FILE NAME/URL !!! -->
+                        <img src="my_candle.png" 
+                             onerror="this.src='https://placehold.co/30x80/ef4444/fff?text=CANDLE';"
+                             alt="Animated Candle" 
+                             class="h-20 w-8 object-contain"
+                        >
+                        <!-- !!! END: REPLACE WITH YOUR CANDLE FILE NAME/URL !!! -->
+                    </div>
+
+                    <!-- CAKE BUTTON STACK: Now includes icons/images -->
+                    <div class="flex flex-col items-center">
+                        
+                        <!-- Top Layer (Wish Button) - Links to Google Drive -->
+                        <button id="cake-btn-1" onclick="openLinkAndCelebrate('wish')" class="cake-button bg-pink-500 hover:bg-pink-600 text-white font-bold py-3 text-sm w-40 z-10 -mb-2 flex items-center justify-center space-x-2">
+                            <!-- Icon for Wish -->
+                            <img src="cake_wish_icon.jpg" 
+                                 onerror="this.src='https://placehold.co/20x20/ffffff/333?text=W';" 
+                                 alt="Wish Icon" 
+                                 class="h-5 w-5 object-contain"
+                            >
+                            <span>Google Drive Link</span>
+                        </button>
+
+                        <!-- Middle Layer (Memory Button) - Links to Google Docs -->
+                        <button id="cake-btn-2" onclick="openLinkAndCelebrate('memory')" class="cake-button bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-4 text-base w-56 z-10 -mb-2 flex items-center justify-center space-x-2">
+                            <!-- Icon for Memory -->
+                            <img src="cake_memory_icon.png" 
+                                 onerror="this.src='https://placehold.co/24x24/ffffff/333?text=M';" 
+                                 alt="Memory Icon" 
+                                 class="h-6 w-6 object-contain"
+                            >
+                            <span>Google Docs Letter</span>
+                        </button>
+
+                        <!-- Bottom Layer (Gallery Button) - Links to Spotify -->
+                        <button id="cake-btn-3" onclick="openLinkAndCelebrate('gallery')" class="cake-button bg-red-500 hover:bg-red-600 text-white font-bold py-5 text-lg w-72 z-10 flex items-center justify-center space-x-2">
+                            <!-- Icon for Gallery -->
+                            <img src="cake_gallery_icon.png" 
+                                 onerror="this.src='https://placehold.co/28x28/ffffff/333?text=G';" 
+                                 alt="Gallery Icon" 
+                                 class="h-7 w-7 object-contain"
+                            >
+                            <span>Spotify Playlist</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- RIGHT SIDE: CD Player now uses an image -->
+                <div class="flex items-center space-x-4">
+                    <!-- CD Player Base/Housing -->
+                    <div class="relative w-32 h-32 flex items-center justify-center rounded-full bg-gray-900 border-4 border-gray-700 shadow-xl">
+                        <!-- Rotating CD Image -->
+                        <img id="cd-disc-image" 
+                             src="my_cd.png"
+                             onerror="this.src='https://placehold.co/96x96/4a5568/fff?text=CD';"
+                             alt="CD Disc"
+                             class="w-24 h-24 rounded-full object-cover opacity-0 transition duration-500"
+                        >
+                        <!-- Stylized Arm -->
+                        <div class="absolute top-0 right-0 w-12 h-2 bg-gray-500 transform rotate-45 origin-top-right rounded-bl-full"></div>
+                    </div>
+                    
+                    <!-- Play/Pause Button -->
+                    <button id="play-btn" onclick="toggleMusic()" class="bg-green-600 hover:bg-green-700 text-white p-4 rounded-full shadow-lg transition duration-300 transform hover:scale-110 flex items-center justify-center">
+                        <svg id="play-icon" class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"/>
+                        </svg>
+                        <svg id="pause-icon" class="w-6 h-6 hidden" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zM7 8a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 01-1 1H8a1 1 0 01-1-1V8z" clip-rule="evenodd"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- MESSAGE BOX (Modal/Feedback area) -->
+            <div id="message-box" class="mt-8 p-4 bg-gray-100 border border-gray-300 rounded-lg text-gray-700 h-24 flex items-center justify-center text-sm italic">
+                Click a cake layer to open a special link!
+            </div>
+            
+            <!-- Audio Element (hidden) -->
+            <audio id="birthday-track" loop>
+                <!-- !!! START: REPLACE WITH YOUR AUDIO FILE NAME/URL !!! -->
+                <source src="my_birthday_track.mp3" type="audio/mpeg">
+                <!-- !!! END: REPLACE WITH YOUR AUDIO FILE NAME/URL !!! -->
+                Your browser does not support the audio element.
+            </audio>
+
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const audio = document.getElementById('birthday-track');
+        const cdDisc = document.getElementById('cd-disc-image'); 
+        const playIcon = document.getElementById('play-icon');
+        const pauseIcon = document.getElementById('pause-icon');
+        const messageBox = document.getElementById('message-box');
+
+        // --- Data for Links ---
+        // !!! IMPORTANT: Replace the placeholder URLs below with your actual links !!!
+        const links = {
+            wish: { 
+                url: "https://docs.google.com/document/d/1xspE36asuS8A9sFxVK5D7A5JZuvrwrdQtR-9J8wPa9M/edit?usp=drive_link", 
+                message: "Made of Stardust..." 
+            },
+            memory: { 
+                url: "https://docs.google.com/document/d/1xspE36asuS8A9sFxVK5D7A5JZuvrwrdQtR-9J8wPa9M/edit?usp=sharing", 
+                message: "Interviews with the loved ones..." 
+            },
+            gallery: { 
+                url: "https://open.spotify.com/playlist/1Cm8eFnmoIfUlVHiR4L9uz?si=c9084d2318584e83",
+                message: "Opening The Gallery of Memories..." 
+            }
+        };
+
+        // --- Music Playback Logic ---
+        function toggleMusic() {
+            // Check if audio source is valid before trying to play
+            if (audio.src.includes("my_birthday_track.mp3")) {
+                messageBox.innerHTML = "!!! Please replace 'my_birthday_track.mp3' in the code with a real audio file path! !!!";
+                return; 
+            }
+
+            if (audio.paused) {
+                // Play the track
+                audio.play().catch(error => {
+                    console.error("Autoplay failed:", error);
+                    messageBox.innerHTML = "Please click the play button again (browser blocked autoplay).";
+                });
+                cdDisc.classList.add('cd-rotating', 'opacity-100');
+                playIcon.classList.add('hidden');
+                pauseIcon.classList.remove('hidden');
+                messageBox.innerHTML = "Music started! 🎵";
+
+
+            } else {
+                // Pause the track
+                audio.pause();
+                cdDisc.classList.remove('cd-rotating', 'opacity-100');
+                playIcon.classList.remove('hidden');
+                pauseIcon.classList.add('hidden');
+                messageBox.innerHTML = "Music paused. ⏸️";
+            }
+        }
+
+        // --- Cake Button Logic: Open Link and Show Confirmation ---
+        function openLinkAndCelebrate(type) {
+            const item = links[type];
+            
+            // 1. Show Feedback in the Message Box
+            messageBox.innerHTML = item.message;
+            messageBox.classList.add('bg-yellow-200', 'text-gray-800', 'font-semibold');
+            messageBox.classList.remove('bg-gray-100', 'text-gray-700', 'italic');
+            
+            // 2. Open the Link in a new tab
+            window.open(item.url, '_blank');
+
+            // 3. Simple Confetti Effect
+            const colors = ['#f472b6', '#fcd34d', '#ef4444'];
+            for (let i = 0; i < 20; i++) {
+                createConfetti(colors[Math.floor(Math.random() * colors.length)]);
+            }
+        }
+        
+        // --- Confetti Helper Function (basic version) ---
+        function createConfetti(color) {
+            const confetti = document.createElement('div');
+            confetti.style.position = 'absolute';
+            confetti.style.width = '10px';
+            confetti.style.height = '10px';
+            confetti.style.backgroundColor = color;
+            // Spawn confetti near the center of the cake area
+            const cakeArea = document.querySelector('.header-content').getBoundingClientRect();
+            confetti.style.top = `${cakeArea.top + (cakeArea.height / 2) + window.scrollY}px`;
+            confetti.style.left = `${cakeArea.left + (cakeArea.width / 2)}px`;
+            
+            confetti.style.opacity = '1';
+            confetti.style.pointerEvents = 'none';
+            confetti.style.transition = 'all 1.5s ease-out';
+            
+            document.getElementById('birthday-container').appendChild(confetti);
+
+            // Animate fall and fade
+            setTimeout(() => {
+                // Randomize trajectory
+                confetti.style.transform = `translate(${Math.random() * 400 - 200}px, 600px) rotate(${Math.random() * 360}deg)`;
+                confetti.style.opacity = '0';
+            }, 10);
+            
+            // Clean up element
+            setTimeout(() => {
+                confetti.remove();
+            }, 1600);
+        }
+    </script>
+
+</body>
+</html>
